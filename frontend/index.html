@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Solar Calculator - India</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>☀️ Advanced Solar Calculator</h1>
+                <p>Calculate solar size, savings & environmental impact</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="solar-calculator">Solar Calculator</button>
+                <button class="tab-button" data-tab="bill-prediction">Bill Prediction</button>
+                <button class="tab-button" data-tab="energy-optimization">Smart Optimization</button>
+            </div>
+
+            <!-- Tab 1: Solar Calculator -->
+            <section id="solar-calculator" class="tab-content active">
+                <div class="card">
+                    <h2>Solar System Calculator</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monthly-bill">Monthly Bill (₹)</label>
+                            <input type="number" id="monthly-bill" placeholder="₹5000" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="electricity-rate">Rate (₹/kWh)</label>
+                            <input type="number" id="electricity-rate" placeholder="8" value="8" min="0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="solar-efficiency">Peak Sun Hours</label>
+                            <input type="number" id="solar-efficiency" placeholder="5" value="5" min="1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="system-cost">System Cost (₹)</label>
+                            <input type="number" id="system-cost" placeholder="₹300000" min="0" step="10000">
+                        </div>
+                    </div>
+
+                    <button class="btn-calculate" onclick="calculateSolar()">Calculate System</button>
+
+                    <!-- Results with Visualizations -->
+                    <div id="solar-results" class="results hidden">
+                        <h3>📊 Your Solar System</h3>
+                        
+                        <div class="charts-container">
+                            <div class="chart-wrapper">
+                                <h4>Annual Savings Breakdown</h4>
+                                <canvas id="savingsChart" height="150"></canvas>
+                            </div>
+                            <div class="chart-wrapper">
+                                <h4>25-Year ROI Timeline</h4>
+                                <canvas id="roiChart" height="150"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="result-grid-compact">
+                            <div class="result-box-mini">
+                                <div class="result-value" id="system-size">-- kW</div>
+                                <div class="result-label">System Size</div>
+                            </div>
+                            <div class="result-box-mini">
+                                <div class="result-value" id="annual-savings">-- ₹</div>
+                                <div class="result-label">Annual Savings</div>
+                            </div>
+                            <div class="result-box-mini">
+                                <div class="result-value" id="payback-period">-- yrs</div>
+                                <div class="result-label">Payback</div>
+                            </div>
+                            <div class="result-box-mini">
+                                <div class="result-value" id="lifetime-savings">-- ₹</div>
+                                <div class="result-label">25-Year Savings</div>
+                            </div>
+                        </div>
+
+                        <div class="environmental-impact">
+                            <h4>🌍 Environmental Impact (Annual)</h4>
+                            <div class="impact-grid-compact">
+                                <div class="impact-item-mini">
+                                    <div class="impact-value" id="co2-avoided">-- tons</div>
+                                    <div class="impact-label">CO₂ Avoided</div>
+                                </div>
+                                <div class="impact-item-mini">
+                                    <div class="impact-value" id="trees-equivalent">-- trees</div>
+                                    <div class="impact-label">Trees Planted</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Bill Prediction -->
+            <section id="bill-prediction" class="tab-content">
+                <div class="card">
+                    <h2>Smart Bill Prediction</h2>
+                    <p class="section-desc">Enter 6-12 months of bills to predict future costs</p>
+                    
+                    <div class="prediction-container-compact">
+                        <div class="form-section">
+                            <h3>Recent Bills (₹)</h3>
+                            <div id="bill-inputs" class="bill-inputs-compact">
+                                <!-- Generated dynamically -->
+                            </div>
+                            
+                            <button class="btn-calculate" onclick="predictBill()">Predict Bill</button>
+                        </div>
+
+                        <!-- Prediction Results -->
+                        <div id="prediction-results" class="results hidden">
+                            <h3>📈 Prediction Results</h3>
+                            
+                            <div class="prediction-box">
+                                <div class="prediction-value" id="predicted-amount">-- ₹</div>
+                                <div class="prediction-label">Next Month's Bill</div>
+                            </div>
+
+                            <div class="trend-analysis-compact">
+                                <div class="trend-item">
+                                    <span>Avg Bill:</span>
+                                    <span id="average-bill">-- ₹</span>
+                                </div>
+                                <div class="trend-item">
+                                    <span>Trend:</span>
+                                    <span id="bill-trend">-- %</span>
+                                </div>
+                                <div class="trend-item">
+                                    <span>Confidence:</span>
+                                    <span id="confidence">-- %</span>
+                                </div>
+                            </div>
+
+                            <canvas id="billChart" height="120" class="chart-container"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Smart Energy Optimization -->
+            <section id="energy-optimization" class="tab-content">
+                <div class="card">
+                    <h2>⚡ Smart Energy Optimization</h2>
+                    <p class="section-desc">Get optimal time recommendations for running appliances based on your schedule</p>
+                    
+                    <div class="time-period-selector">
+                        <h4>📅 Select Your Available Time Period</h4>
+                        <div class="time-inputs-row">
+                            <div class="time-input-group">
+                                <label>Start Time (Hour)</label>
+                                <input type="number" id="start-time" min="0" max="23" value="11" placeholder="11" oninput="generateRecommendations()">
+                            </div>
+                            <div class="time-input-group">
+                                <label>End Time (Hour)</label>
+                                <input type="number" id="end-time" min="0" max="23" value="16" placeholder="16" oninput="generateRecommendations()">
+                            </div>
+                            <div class="time-input-group">
+                                <label>& nbsp;</label>
+                                <button class="btn-get-recommendations" onclick="generateRecommendations()">Get Recommendations</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="optimization-section">
+                        <h3>🌞 Solar Peak Generation Time</h3>
+                        <div class="peak-generation">
+                            <div class="peak-time" id="peak-time">11 AM - 4 PM</div>
+                            <div class="peak-label">Maximum Solar Generation Period</div>
+                        </div>
+
+                        <h3 style="margin-top: 20px; margin-bottom: 12px;">💡 Smart Recommendations for Your Schedule</h3>
+                        <div id="custom-recommendations" class="optimization-grid"></div>
+                        <div class="optimization-grid">
+                            <div class="appliance-card">
+                                <h4>🧺 Washing Machine</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">1 PM - 3 PM</div>
+                                    <div class="recommendation-reason">Peak solar hours - 95% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <div class="appliance-card">
+                                <h4>🔌 Water Heater</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">12 PM - 4 PM</div>
+                                    <div class="recommendation-reason">Extended solar window - 90% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <div class="appliance-card">
+                                <h4>🍳 Cooking/Microwave</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">12 PM - 2 PM</div>
+                                    <div class="recommendation-reason">Peak solar window - 92% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <div class="appliance-card">
+                                <h4>🔋 EV Charging</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">11 AM - 4 PM</div>
+                                    <div class="recommendation-reason">Best solar generation - 88% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <div class="appliance-card">
+                                <h4>❄️ AC/Cooling</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">2 PM - 5 PM</div>
+                                    <div class="recommendation-reason">Hottest hours + solar peak - 85% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div class="appliance-card">
+                                <h4>⚙️ Heavy Load (Grinder/Mixer)</h4>
+                                <div class="recommendation">
+                                    <div class="recommendation-time">1 PM - 3 PM</div>
+                                    <div class="recommendation-reason">Peak solar generation - 93% efficiency</div>
+                                </div>
+                                <div class="efficiency-bar">
+                                    <div class="efficiency-fill" style="width: 93%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #2196F3;">
+                            <h4 style="color: #2a5298; margin-bottom: 8px;">💰 Savings Tip</h4>
+                            <p style="font-size: 0.9em; color: #666; line-height: 1.6;">
+                                Running high-power appliances during peak solar hours (1-3 PM) can save up to <strong>₹8,000-12,000 per year</strong> by reducing grid dependency. 
+                                The algorithm analyzes solar generation patterns and suggests optimal times based on maximum sun availability in your region.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Advanced Solar Calculator India | <a href="help.html">Help</a> | ☀️ Renewable Energy</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

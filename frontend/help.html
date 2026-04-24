@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Solar Calculator - Help Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #f97316;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .feature-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .step-list li {
+            counter-increment: steps;
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .step-list li:before {
+            content: counter(steps);
+            position: absolute;
+            left: 0;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .quick-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☀️ Advanced Solar Calculator - Help Guide</h1>
+            <p>Complete guide to using the solar calculator and bill prediction features</p>
+        </header>
+
+        <div class="content">
+            <!-- Getting Started -->
+            <div class="section">
+                <h2><span class="icon">🚀</span>Getting Started</h2>
+                
+                <div class="success-box">
+                    <strong>Welcome!</strong> This guide will help you understand all features of the Advanced Solar Calculator.
+                </div>
+
+                <div class="feature-box">
+                    <h3>What is Advanced Solar Calculator?</h3>
+                    <p>
+                        A powerful web application that helps you understand the financial and environmental impact of going solar. 
+                        It combines accurate solar system calculations with machine learning-based bill predictions to give you a complete picture of your renewable energy potential.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Solar Calculator Feature -->
+            <div class="section">
+                <h2><span class="icon">⚙️</span>Solar System Calculator</h2>
+
+                <div class="feature-box">
+                    <h3>What does it do?</h3>
+                    <p>
+                        Based on your monthly electricity bill, the calculator determines:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Recommended solar system size (in kilowatts)</li>
+                        <li>Expected annual energy production</li>
+                        <li>Annual and lifetime savings</li>
+                        <li>Payback period (how long until you break even)</li>
+                        <li>Environmental impact (CO₂ avoided, trees equivalent)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3>📋 How to Use</h3>
+                    <ol class="step-list">
+                        <li>
+                            <strong>Enter Monthly Bill:</strong> 
+                            Input your current monthly electricity bill amount in dollars
+                        </li>
+                        <li>
+                            <strong>Electricity Rate:</strong> 
+                            Enter your local electricity rate ($/kWh). You can find this on your utility bill.
+                        </li>
+                        <li>
+                            <strong>Peak Sun Hours:</strong> 
+                            Average daily peak sun hours in your region (typically 4-6 hours)
+                        </li>
+                        <li>
+                            <strong>System Cost:</strong> 
+                            Total installation cost before any incentives
+                        </li>
+                        <li>
+                            <strong>Tax Credit:</strong> 
+                            Federal or local tax credits available (US Federal: 30%)
+                        </li>
+                        <li>
+                            <strong>Click Calculate:</strong> 
+                            View your personalized solar recommendation
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Tip:</strong> Check your utility bill to find your electricity rate. It's usually listed as "Rate per kWh" or similar.
+                </div>
+
+                <div class="feature-box">
+                    <h3>📊 Understanding the Results</h3>
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Metric</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td><strong>System Size</strong></td>
+                            <td>Solar array capacity in kilowatts</td>
+                            <td>5 kW</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Annual Savings</strong></td>
+                            <td>Electricity cost reduced per year</td>
+                            <td>$2,400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Payback Period</strong></td>
+                            <td>Years to recover initial investment</td>
+                            <td>6-8 years</td>
+                        </tr>
+                        <tr>
+                            <td><strong>25-Year Savings</strong></td>
+                            <td>Total savings over system lifetime</td>
+                            <td>$60,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CO₂ Avoided</strong></td>
+                            <td>Tons of CO₂ prevented annually</td>
+                            <td>6.5 tons</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🔢 Key Formulas</h3>
+                    <p><strong>Monthly Consumption (kWh):</strong></p>
+                    <div class="formula">Monthly Bill / Electricity Rate = Monthly Consumption</div>
+
+                    <p><strong>System Size (kW):</strong></p>
+                    <div class="formula">(Annual Consumption) / (Peak Sun Hours × 365 days)</div>
+
+                    <p><strong>Payback Period (years):</strong></p>
+                    <div class="formula">Net System Cost / Annual Savings</div>
+
+                    <p><strong>CO₂ Avoided (tons/year):</strong></p>
+                    <div class="formula">Annual Consumption (kWh) × 0.385 kg/kWh ÷ 1000</div>
+                </div>
+            </div>
+
+            <!-- Bill Prediction Feature -->
+            <div class="section">
+                <h2><span class="icon">📈</span>Smart Bill Prediction</h2>
+
+                <div class="feature-box">
+                    <h3>What does it do?</h3>
+                    <p>
+                        Uses machine learning algorithms to analyze your past electricity bills and predict future costs. 
+                        This helps you understand trends and make informed decisions about solar installation.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>✅ How to Use</h3>
+                    <ol class="step-list">
+                        <li>
+                            <strong>Switch to Bill Prediction Tab:</strong> 
+                            Click on "Bill Prediction" in the tab menu
+                        </li>
+                        <li>
+                            <strong>Enter Past Bills:</strong> 
+                            Fill in your monthly bills for the past 6-12 months
+                        </li>
+                        <li>
+                            <strong>Select Time Period:</strong> 
+                            Choose how many months ahead you want to predict (1-12 months)
+                        </li>
+                        <li>
+                            <strong>Click Predict:</strong> 
+                            Get your predicted bill with confidence level and trend analysis
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Data Quality:</strong> Enter at least 3-6 months of bills for accurate predictions. More data = higher confidence.
+                </div>
+
+                <div class="feature-box">
+                    <h3>🤖 ML Algorithms Explained</h3>
+
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Best For</th>
+                            <th>Characteristics</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Linear Regression</strong></td>
+                            <td>Steady, consistent trends</td>
+                            <td>Simple, predictable pattern</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polynomial Regression</strong></td>
+                            <td>Seasonal variations</td>
+                            <td>Non-linear, curved patterns</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exponential Smoothing</strong></td>
+                            <td>Recent changes emphasized</td>
+                            <td>Weights recent data more heavily</td>
+                        </tr>
+                    </table>
+
+                    <div class="info-box">
+                        <strong>💡 Smart Selection:</strong> The system automatically chooses the best algorithm with highest confidence for your specific data pattern.
+                    </div>
+                </div>
+
+                <div class="feature-box">
+                    <h3>📊 Interpreting Results</h3>
+
+                    <p><strong>Predicted Bill:</strong> Your expected electricity bill for the selected month</p>
+
+                    <p><strong>Trend:</strong> Direction of change (positive % = increasing, negative % = decreasing)</p>
+
+                    <p><strong>Confidence Level:</strong> How reliable is this prediction? (Higher = more reliable)</p>
+
+                    <p><strong>Average Bill:</strong> Historical average from your entered data</p>
+
+                    <p><strong>Bill Chart:</strong> Visual representation of your historical bills and trend</p>
+                </div>
+            </div>
+
+            <!-- Environmental Impact -->
+            <div class="section">
+                <h2><span class="icon">🌍</span>Environmental Impact</h2>
+
+                <div class="feature-box">
+                    <h3>CO₂ Emissions Avoided</h3>
+                    <p>
+                        Each kWh of electricity from solar saves approximately 0.385 kg of CO₂ compared to grid electricity 
+                        (US average mix).
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Trees Equivalent</h3>
+                    <p>
+                        One mature tree absorbs approximately 20 kg of CO₂ per year. The calculator shows how many trees 
+                        would be needed to offset the CO₂ your solar system prevents.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Fuel Savings</h3>
+                    <p>
+                        One gallon of gasoline produces approximately 8.887 kg of CO₂ when burned. This metric shows 
+                        equivalent fuel savings from your solar system.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <strong>Example:</strong> A 5 kW solar system producing 7,000 kWh/year prevents ~2.7 tons of CO₂ 
+                    (equivalent to planting 135 trees or saving 300 gallons of gasoline).
+                </div>
+            </div>
+
+            <!-- Common Questions -->
+            <div class="section">
+                <h2><span class="icon">❓</span>Frequently Asked Questions</h2>
+
+                <div class="feature-box">
+                    <h3>Q: How accurate is the solar calculation?</h3>
+                    <p>
+                        <strong>A:</strong> Very accurate for sizing purposes, but actual results depend on many factors 
+                        including shading, roof orientation, and system quality. Consider this an estimate; consult with 
+                        a professional installer for exact quotes.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Q: What if I don't know my peak sun hours?</h3>
+                    <p>
+                        <strong>A:</strong> Use 5 as a default. You can also find this for your location:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Check your local solar provider websites</li>
+                        <li>Use NREL Solar Data Tools</li>
+                        <li>Your location type: Urban (4-5), Suburban (5-5.5), Rural/High elevation (5.5-6+)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Q: Is my data stored or shared?</h3>
+                    <p>
+                        <strong>A:</strong> No. All calculations happen locally in your browser or on your own server. 
+                        No data is sent to external servers or stored.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Q: Can I use this for commercial properties?</h3>
+                    <p>
+                        <strong>A:</strong> Yes, but you may need to adjust parameters. Commercial systems may have different 
+                        tax credits, financing options, and depreciation schedules. Consult with a commercial solar provider.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Q: Why is the payback period not exact?</h3>
+                    <p>
+                        <strong>A:</strong> Because of several real-world factors we account for:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Annual system degradation (0.5%/year)</li>
+                        <li>Electricity rate inflation (3%/year assumed)</li>
+                        <li>Seasonal variations</li>
+                        <li>Weather patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tips & Tricks -->
+            <div class="section">
+                <h2><span class="icon">💡</span>Tips & Tricks</h2>
+
+                <div class="feature-box">
+                    <h3>For Better Solar Calculations</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>Use an average monthly bill (calculate over 12 months)</li>
+                        <li>Include any seasonal variations in your estimate</li>
+                        <li>Check recent bills to get accurate electricity rates</li>
+                        <li>Consider future changes (EV charging, heat pump, home expansion)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3>For Better Bill Predictions</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>Enter 6-12 months of data for highest accuracy</li>
+                        <li>Include bills from all seasons (more complete picture)</li>
+                        <li>Account for major behavioral changes in your notes</li>
+                        <li>Update predictions regularly with new data</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Next Steps After Using Calculator</h3>
+                    <ol style="margin-left: 20px;">
+                        <li>Get quotes from 3+ local solar installers</li>
+                        <li>Check for additional incentives in your area</li>
+                        <li>Review financing options (purchase, lease, PPA)</li>
+                        <li>Check roof condition and remaining lifespan</li>
+                        <li>Ask about monitoring and warranty</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Support -->
+            <div class="section">
+                <h2><span class="icon">📞</span>Need Help?</h2>
+
+                <div class="info-box">
+                    <p>
+                        <strong>Quick Links:</strong><br>
+                        <a href="../README.md" class="quick-link">Full Documentation</a>
+                        <a href="../API_DOCUMENTATION.md" class="quick-link">API Docs</a>
+                        <a href="index.html" class="quick-link">Back to Calculator</a>
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Troubleshooting</h3>
+                    <p><strong>Charts not loading?</strong> Check your internet connection (Chart.js CDN)</p>
+                    <p><strong>Backend not responding?</strong> Make sure Flask server is running on port 5000</p>
+                    <p><strong>Wrong calculations?</strong> Double-check your input values and electricity rate</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Advanced Solar Calculator • Making renewable energy accessible and understandable</p>
+            <p>Built with ❤️ for a sustainable future • 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

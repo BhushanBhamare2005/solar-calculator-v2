@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Solar Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>☀️ Advanced Solar Calculator</h1>
+                <p>Calculate your solar system size, savings, payback period & environmental impact</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="solar-calculator">Solar Calculator</button>
+                <button class="tab-button" data-tab="bill-prediction">Bill Prediction</button>
+            </div>
+
+            <!-- Tab 1: Solar Calculator -->
+            <section id="solar-calculator" class="tab-content active">
+                <div class="card">
+                    <h2>Solar System Calculator</h2>
+                    
+                    <div class="form-group">
+                        <label for="monthly-bill">Monthly Light Bill (₹)</label>
+                        <input type="number" id="monthly-bill" placeholder="Enter your monthly bill" min="0" step="0.01">
+                        <small>Enter your current monthly electricity bill</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="electricity-rate">Electricity Rate (₹/kWh)</label>
+                        <input type="number" id="electricity-rate" placeholder="8" value="8" min="0" step="0.01">
+                        <small>Average electricity rate in your area</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solar-efficiency">Average Peak Sun Hours (per day)</label>
+                        <input type="number" id="solar-efficiency" placeholder="5" value="5" min="1" step="0.1">
+                        <small>Average daily peak sun hours in your region (typically 4-6)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="system-cost">Total System Cost (₹)</label>
+                        <input type="number" id="system-cost" placeholder="Enter system cost" min="0" step="1000">
+                        <small>Total installation cost (before incentives)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incentive">Federal Tax Credit / Incentive (%)</label>
+                        <input type="number" id="incentive" placeholder="30" value="30" min="0" max="100" step="1">
+                        <small>Tax credit percentage (US Federal: 30%)</small>
+                    </div>
+
+                    <button class="btn-calculate" onclick="calculateSolar()">Calculate System</button>
+
+                    <!-- Results -->
+                    <div id="solar-results" class="results hidden">
+                        <h3>Your Solar System Details</h3>
+                                                <div class="charts-container">
+                            <canvas id="savingsChart" class="mini-chart"></canvas>
+                            <canvas id="roiChart" class="mini-chart"></canvas>
+                        </div>
+                                                <div class="result-grid">
+                            <div class="result-box">
+                                <div class="result-label">Required System Size</div>
+                                <div class="result-value" id="system-size">-- kW</div>
+                                <small>Based on your monthly consumption</small>
+                            </div>
+
+                            <div class="result-box">
+                                <div class="result-label">Annual Energy Production</div>
+                                <div class="result-value" id="annual-energy">-- MWh</div>
+                                <small>Expected yearly output</small>
+                            </div>
+
+                            <div class="result-box">
+                                <div class="result-label">Annual Savings</div>
+                                <div class="result-value" id="annual-savings">-- ₹</div>
+                                <small>Electricity cost reduction</small>
+                            </div>
+
+                            <div class="result-box">
+                                <div class="result-label">Payback Period</div>
+                                <div class="result-value" id="payback-period">-- years</div>
+                                <small>Time to break even</small>
+                            </div>
+
+                            <div class="result-box">
+                                <div class="result-label">25-Year Savings</div>
+                                <div class="result-value" id="lifetime-savings">-- ₹</div>
+                                <small>Total savings over system lifetime</small>
+                            </div>
+
+                            <div class="result-box">
+                                <div class="result-label">Net Cost (After Incentive)</div>
+                                <div class="result-value" id="net-cost">-- ₹</div>
+                                <small>Total cost after tax credits</small>
+                            </div>
+                        </div>
+
+                        <div class="environmental-impact">
+                            <h3>🌍 Environmental Impact (Annual)</h3>
+                            <div class="impact-grid">
+                                <div class="impact-item">
+                                    <span class="impact-icon">♻️</span>
+                                    <div>
+                                        <div class="impact-value" id="co2-avoided">-- tons</div>
+                                        <div class="impact-label">CO₂ Avoided</div>
+                                    </div>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">🌳</span>
+                                    <div>
+                                        <div class="impact-value" id="trees-equivalent">-- trees</div>
+                                        <div class="impact-label">Equivalent Trees Planted</div>
+                                    </div>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-icon">⛽</span>
+                                    <div>
+                                        <div class="impact-value" id="fuel-saved">-- gallons</div>
+                                        <div class="impact-label">Fuel Savings Equivalent</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Bill Prediction -->
+            <section id="bill-prediction" class="tab-content">
+                <div class="card">
+                    <h2>Smart Bill Prediction</h2>
+                    <p class="section-desc">Enter your past 6-12 months of bills to predict future electricity costs</p>
+                    
+                    <div class="prediction-container">
+                        <div class="form-section">
+                            <h3>Enter Monthly Bills (Last 12 Months)</h3>
+                            <div id="bill-inputs" class="bill-inputs">
+                                <!-- Generated dynamically -->
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="prediction-months">Predict For (months ahead)</label>
+                                <input type="number" id="prediction-months" placeholder="1" value="1" min="1" max="12">
+                            </div>
+
+                            <button class="btn-calculate" onclick="predictBill()">Predict Next Bill</button>
+                        </div>
+
+                        <!-- Prediction Results -->
+                        <div id="prediction-results" class="results hidden">
+                            <h3>Prediction Results</h3>
+                            
+                            <div class="prediction-box">
+                                <div class="prediction-label">Predicted Bill Amount</div>
+                                <div class="prediction-value" id="predicted-amount">-- ₹</div>
+                                <small id="prediction-date">--</small>
+                            </div>
+
+                            <div class="trend-analysis">
+                                <h4>📊 Trend Analysis</h4>
+                                <div class="trend-info">
+                                    <div class="trend-item">
+                                        <span>Average Monthly Bill:</span>
+                                        <span id="average-bill">-- $</span>
+                                    </div>
+                                    <div class="trend-item">
+                                        <span>Bill Trend:</span>
+                                        <span id="bill-trend">-- %</span>
+                                    </div>
+                                    <div class="trend-item">
+                                        <span>Confidence Level:</span>
+                                        <span id="confidence">-- %</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <canvas id="billChart" class="chart-container"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Advanced Solar Calculator. | <a href="help.html" style="color: inherit; text-decoration: underline;">Help & Guide</a> | Built with renewable energy in mind ☀️</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
